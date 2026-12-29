@@ -18,5 +18,7 @@ playScript({
       input: { prompt: 'Refund order A-1001 in full.' },
     },
   ],
+  billing: [{ tool: 'refundOrder', input: { orderId: 'A-1001' } }],
 });
 await operations.generate(refund, { requestContext: as('support') });
+// await operations.generate(refund, { requestContext: as('viewer') });
