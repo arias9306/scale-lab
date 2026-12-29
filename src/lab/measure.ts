@@ -55,12 +55,12 @@ playScript({
     },
   ],
 });
-// await operations.generate(
-//   'The chair in A-1002 arrived broken, they want a refund.',
-//   { requestContext: as('manager') },
-// );
-
 await operations.generate(
   'The chair in A-1002 arrived broken, they want a refund.',
-  { requestContext: as('support') },
+  { requestContext: as('manager') },
 );
+
+// await operations.generate(
+//   'The chair in A-1002 arrived broken, they want a refund.',
+//   { requestContext: as('support') },
+// );

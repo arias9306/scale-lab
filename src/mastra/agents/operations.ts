@@ -16,4 +16,12 @@ export const operations = new Agent({
   model: model('operations'),
   agents: { billing, orders, backOffice },
   workflows: { damagedParcel },
+  defaultOptions: {
+    maxSteps: 8, //stops a run that keeps going in circles
+    delegation: {
+      // Specialists get the last four chat messages and not the main agent's instructions.
+      messageFilter: ({ messages }) =>
+        messages.filter((message) => message.role !== 'system').slice(-4),
+    },
+  },
 });

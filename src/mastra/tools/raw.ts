@@ -21,6 +21,24 @@ const toTool = (operation: Operation) =>
         .describe('Records per page, at most 100'),
     }),
     execute: async (input) => callOperation(operation, input),
+    // The model reads this short version. Your own code still gets the full answer.
+    toModelOutput: (output) => {
+      const { total, records } = output as Awaited<
+        ReturnType<typeof callOperation>
+      >;
+      return {
+        type: 'json',
+        value: {
+          total,
+          records: records.map(({ id, name, status, validUntil }) => ({
+            id,
+            name,
+            status,
+            validUntil,
+          })),
+        },
+      };
+    },
   });
 
 // One tool per service operation: the design this lab moves away from.
