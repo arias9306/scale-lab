@@ -2,6 +2,7 @@ import { Agent } from '@mastra/core/agent';
 import { model } from '../model';
 import { billing } from './billing';
 import { orders } from './orders';
+import { backOffice } from './back-office';
 
 export const operations = new Agent({
   id: 'operations',
@@ -11,5 +12,5 @@ export const operations = new Agent({
 - If a request covers two areas, delegate twice.
 - Report only what a specialist told you. If it refused, say why.`,
   model: model('operations'),
-  agents: { billing, orders },
+  agents: { billing, orders, backOffice },
 });

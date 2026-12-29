@@ -22,3 +22,26 @@ playScript({
 });
 await operations.generate(refund, { requestContext: as('support') });
 // await operations.generate(refund, { requestContext: as('viewer') });
+
+console.log('\n3. A rare question, after a long chat');
+playScript({
+  operations: [
+    {
+      tool: 'agent-backOffice',
+      input: { prompt: 'Which supplier contracts have expired?' },
+    },
+  ],
+  backOffice: [
+    { tool: 'search_tools', input: { query: 'supplier contracts list' } },
+    { tool: 'suppliers_contracts_list', input: {} },
+  ],
+});
+const oldChat = Array.from({ length: 30 }, (_, i) => ({
+  role: i % 2 ? ('assistant' as const) : ('user' as const),
+  content:
+    'We talked for a while about the banner of the summer campaign. '.repeat(6),
+}));
+await operations.generate([
+  ...oldChat,
+  { role: 'user', content: 'Which supplier contracts have expired?' },
+]);
