@@ -45,3 +45,22 @@ await operations.generate([
   ...oldChat,
   { role: 'user', content: 'Which supplier contracts have expired?' },
 ]);
+
+console.log('\n4. A damaged parcel');
+playScript({
+  operations: [
+    {
+      tool: 'workflow-damagedParcel',
+      input: { inputData: { orderId: 'A-1002', wants: 'refund' } },
+    },
+  ],
+});
+// await operations.generate(
+//   'The chair in A-1002 arrived broken, they want a refund.',
+//   { requestContext: as('manager') },
+// );
+
+await operations.generate(
+  'The chair in A-1002 arrived broken, they want a refund.',
+  { requestContext: as('support') },
+);
